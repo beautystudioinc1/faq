@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beauty Studio – Client FAQ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --light: #fff;
+      --dark: #0d0d0d;
+      --gray: #444;
+      --gray-light: #f9f9f9;
+      --gray-border: #eee;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+       HERO SECTION
+       ========================================= */
+    .cfaq-hero {
+      position: relative;
+      min-height: 480px;
+      padding: 50px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--light);
+      background-image: url('https://images.squarespace-cdn.com/content/5938abfc3e00be2ed1d4b7b9/a739af4a-66af-4bc6-b75d-6289e7fd9f57/production+makeup.jpg?content-type=image%2Fjpeg');
+      background-size: cover;
+      background-position: 50% 40%;
+      background-repeat: no-repeat;
+    }
+
+    .cfaq-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 1;
+    }
+
+    .cfaq-hero > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cfaq-hero-logo {
+      width: clamp(140px, 18vw, 220px);
+      max-width: 220px;
+      height: auto;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 2px 10px rgba(0,0,0,0.35));
+    }
+
+    .cfaq-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      font-weight: 400;
+      margin: 0 0 12px;
+      color: var(--light);
+    }
+
+    .cfaq-hero p {
+      font-size: 1rem;
+      font-weight: 400;
+      margin: 0 0 28px;
+      max-width: 540px;
+      line-height: 1.6;
+    }
+
+    /* CTA Buttons */
+    .cfaq-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .cfaq-cta {
+      display: block;
+      width: 100%;
+      min-width: 260px;
+      padding: 12px 22px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: center;
+      text-decoration: none;
+      white-space: nowrap;
+      border-radius: 10px;
+      border: 1px solid var(--light);
+      background: transparent;
+      color: var(--light);
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, transform 0.25s;
+    }
+
+    .cfaq-cta:hover {
+      background: var(--light);
+      color: var(--dark);
+      transform: translateY(-1px);
+    }
+
+    .cfaq-cta.primary {
+      background: var(--light);
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .cfaq-cta.primary:hover {
+      background: #f4f4f4;
+    }
+
+    @media (min-width: 601px) {
+      .cfaq-cta-group {
+        flex-direction: row;
+        gap: 18px;
+        max-width: 520px;
+      }
+      .cfaq-cta {
+        width: auto;
+        min-width: 200px;
+      }
+    }
+
+    /* =========================================
+       HOW IT WORKS SECTION
+       ========================================= */
+    .cfaq-how-it-works {
+      background: var(--gray-light);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .cfaq-how-it-works-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .cfaq-how-it-works h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 400;
+      margin: 0 0 12px;
+      color: var(--dark);
+    }
+
+    .cfaq-how-it-works > p,
+    .cfaq-how-it-works-inner > p {
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 700px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .cfaq-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .cfaq-step {
+      background: var(--light);
+      padding: 28px 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      text-align: left;
+    }
+
+    .cfaq-step-num {
+      width: 44px;
+      height: 44px;
+      background: var(--dark);
+      color: var(--light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .cfaq-step h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      margin: 0 0 10px;
+      color: var(--dark);
+    }
+
+    .cfaq-step p {
+      font-size: 0.92rem;
+      color: #555;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* =========================================
+       FAQ SECTION
+       ========================================= */
+    .cfaq-faq {
+      background: #f7f7f7;
+      padding: 60px 20px 80px;
+    }
+
+    .cfaq-faq-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .cfaq-faq h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 400;
+      text-align: center;
+      margin: 0 0 12px;
+      color: var(--dark);
+    }
+
+    .cfaq-faq-intro {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto 30px;
+      line-height: 1.6;
+    }
+
+    /* FAQ Chips */
+    .cfaq-faq-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    .cfaq-faq-chip {
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid #ddd;
+      border-radius: 50px;
+      background: var(--light);
+      color: #555;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cfaq-faq-chip:hover {
+      border-color: #999;
+    }
+
+    .cfaq-faq-chip.active {
+      background: var(--dark);
+      color: var(--light);
+      border-color: var(--dark);
+    }
+
+    /* FAQ Groups */
+    .cfaq-faq-group {
+      margin-bottom: 36px;
+    }
+
+    .cfaq-faq-group h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin: 0 0 6px;
+      color: var(--dark);
+    }
+
+    .cfaq-faq-group-sub {
+      font-size: 0.88rem;
+      color: #777;
+      margin: 0 0 16px;
+    }
+
+    /* FAQ Items */
+    .cfaq-faq-item {
+      background: var(--light);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      overflow: hidden;
+    }
+
+    .cfaq-faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--light);
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--dark);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .cfaq-faq-q span.icon {
+      font-size: 1.2rem;
+      color: #999;
+      transition: transform 0.2s;
+    }
+
+    .cfaq-faq-item.open .cfaq-faq-q span.icon {
+      transform: rotate(90deg);
+      color: var(--dark);
+    }
+
+    .cfaq-faq-a {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 18px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--gray);
+      transition: max-height 0.3s ease, padding 0.2s ease;
+    }
+
+    .cfaq-faq-item.open .cfaq-faq-a {
+      padding: 4px 18px 18px;
+    }
+
+    .cfaq-faq-a p {
+      margin: 10px 0;
+    }
+
+    .cfaq-faq-a ul, .cfaq-faq-a ol {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+
+    .cfaq-faq-a li {
+      margin-bottom: 5px;
+    }
+
+    .cfaq-faq-a a {
+      color: var(--dark);
+      text-decoration: underline;
+    }
+
+    .cfaq-faq-note {
+      font-size: 0.82rem;
+      color: #888;
+      margin-top: 12px;
+    }
+
+    /* =========================================
+       RESPONSIVE
+       ========================================= */
+    @media (max-width: 600px) {
+      .cfaq-hero {
+        min-height: 440px;
+        padding: 40px 16px 30px;
+      }
+
+      .cfaq-hero h1 {
+        font-size: 1.7rem;
+      }
+
+      .cfaq-hero p {
+        font-size: 0.92rem;
+      }
+
+      .cfaq-how-it-works {
+        padding: 40px 16px;
+      }
+
+      .cfaq-faq {
+        padding: 40px 16px 60px;
+      }
+
+      .cfaq-faq-q {
+        font-size: 0.9rem;
+        padding: 12px 14px;
+      }
+
+      .cfaq-faq-a {
+        font-size: 0.86rem;
+      }
+    }
+
+    /* Visually hidden for SEO */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== HERO SECTION ===================== -->
+<section class="cfaq-hero" id="cfaq-hero">
+  <h1 class="sr-only">Beauty Studio Client FAQ</h1>
+
+  <img
+    class="cfaq-hero-logo"
+    src="https://images.squarespace-cdn.com/content/5938abfc3e00be2ed1d4b7b9/189e845e-4017-44d2-8a81-3a00debf0d68/beautystudiologocropped.png?content-type=image%2Fpng"
+    alt="Beauty Studio"
+    loading="eager"
+  />
+
+  <p>
+    On location hair &amp; makeup made easy.<br>
+    Here are the most common client questions - answered in one place.
+  </p>
+
+  <div class="cfaq-cta-group">
+    <a class="cfaq-cta primary" href="https://www.beautystudioinc.com/book-now" target="_blank" rel="noopener">View Locations</a>
+    <a class="cfaq-cta" href="https://www.beautystudioinc.com/contact-us" target="_blank" rel="noopener">Contact Us</a>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS SECTION ===================== -->
+<section class="cfaq-how-it-works">
+  <div class="cfaq-how-it-works-inner">
+    <h2>How to Book</h2>
+    <p>Book your hair &amp; makeup in 3 easy steps (with an agency backed guarantee):</p>
+
+    <div class="cfaq-steps">
+      <div class="cfaq-step">
+        <div class="cfaq-step-num">1</div>
+        <h3>Book Securely Online</h3>
+        <p>Choose your service category and customize your service needs, number of people, and your date/time needs.</p>
+      </div>
+
+      <div class="cfaq-step">
+        <div class="cfaq-step-num">2</div>
+        <h3>Get Matched</h3>
+        <p>We match you with experienced artists based on your style preferences and event requirements.</p>
+      </div>
+
+      <div class="cfaq-step">
+        <div class="cfaq-step-num">3</div>
+        <h3>Enjoy On-Site Glam</h3>
+        <p>Your artists arrive at your location with full professional kits, ready to create beautiful, lasting looks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ SECTION ===================== -->
+<section class="cfaq-faq">
+  <div class="cfaq-faq-inner">
+    <h2>Client FAQ</h2>
+    <p class="cfaq-faq-intro">Browse answers to our most frequently asked client questions - from pricing and availability, to travel, corporate rates, and what to expect on the day of your appointment.</p>
+
+    <!-- Category Chips -->
+    <div class="cfaq-faq-chips">
+      <button class="cfaq-faq-chip active" data-target="faq-booking">Booking &amp; Availability</button>
+      <button class="cfaq-faq-chip" data-target="faq-artists">Artists &amp; Portfolios</button>
+      <button class="cfaq-faq-chip" data-target="faq-services">Services &amp; Rates</button>
+      <button class="cfaq-faq-chip" data-target="faq-travel">Travel, Gratuity &amp; Parking</button>
+      <button class="cfaq-faq-chip" data-target="faq-location">Location &amp; Travel</button>
+      <button class="cfaq-faq-chip" data-target="faq-weddings">Weddings &amp; Events</button>
+      <button class="cfaq-faq-chip" data-target="faq-corporate">Corporate &amp; Production</button>
+      <button class="cfaq-faq-chip" data-target="faq-payments">Payments &amp; Policies</button>
+      <button class="cfaq-faq-chip" data-target="faq-appointment">Day of Appointment</button>
+      <button class="cfaq-faq-chip" data-target="faq-other">Products &amp; Other</button>
+    </div>
+
+    <!-- GROUP: BOOKING & AVAILABILITY -->
+    <div class="cfaq-faq-group" id="faq-booking">
+      <h3>Booking &amp; Availability</h3>
+      <p class="cfaq-faq-group-sub">How far in advance to book, last minute options, and more.</p>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>How far in advance should I book?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>We recommend booking as early as possible - especially for weekends, holidays, and peak wedding/event seasons. However, you can submit a booking request <strong>24/7 online</strong>, and our system will show you the earliest available dates and times in your service area.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do you accept same day or last minute appointments?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>In many cities, yes. If artists are available in your service area, you can often book same day or last minute. Submit the online form and our team will match you with the nearest qualified artist(s) and confirm as quickly as possible.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Can I book multiple artists for my group or party?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Absolutely. We regularly staff larger teams for bridal parties, events, and corporate bookings. When you complete your reservation, simply indicate how many hair and makeup services you need and for how many people. Our team will schedule the appropriate number of artists to keep your timeline on track.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>How do I modify or update my booking after it's submitted?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>If you need to update details (time, location, services, headcount), simply reply to your confirmation email, respond in your client portal or contact us through our <a href="https://www.beautystudioinc.com/contact-us" target="_blank" rel="noopener">Contact page</a>. Our booking team will review your changes, confirm availability, and send an updated confirmation.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Can I request a specific artist?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. If you have a preferred artist, please include their name in the notes section of your booking form. We'll check their calendar first and confirm if they're available for your date and time. If they're not available, we'll recommend similar artists in your area.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Can I see available artists before I book?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>We do offer local artist portfolios on our website under "Talent". Just click on the city to view local artists in your service area.</p>
+          <p>Put the requested artist name in your online order form, and we'll confirm the artist availability. In the event the requested artist is unavailable, we'll match you with a similar artist based on skill / style inspiration. Updated portfolio selections will be sent to you to choose your next requested artist.</p>
+          <p>Please note: Our talent portfolios is a new launch to our website, so our agency is doing our best to publish all 1500 artist portfolios nationally. If you don't see a portfolio selection you like, please let us know and we can internally send you additional artist portfolios (that have yet to be published).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP: ARTISTS & PORTFOLIOS -->
+    <div class="cfaq-faq-group" id="faq-artists">
+      <h3>Artists &amp; Portfolios</h3>
+      <p class="cfaq-faq-group-sub">How we vet, assign, and back up artists for your booking.</p>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>How does your artist selection process work?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Once your reservation is submitted, our system notifies vetted artists in your service area who match your date, time, and service needs. Artists confirm their availability and interest, and our office assigns the artist(s) who best fit your booking and budget.</p>
+          <p>You'll then receive a confirmation email with your booking details and assigned artist information.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Are your artists licensed, vetted professionals?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. Beauty Studio works with a large network of professional, pre-vetted artists nationwide. Where required by state law, artists maintain appropriate licensing and insurance. We review portfolios, experience, and professionalism before they are invited into our network.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Can I choose an artist based on portfolio style (soft glam, full glam, textured hair, etc.)?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. If you have a specific style in mind, mention it in your booking form and attach or link inspiration photos if possible. We can recommend artists whose portfolios align with your preferred look - such as natural glam, full glam, textured or curly styling, Hollywood waves, or commercial ready looks.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>What happens if my assigned artist becomes unavailable?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Our network is built with backup coverage in mind. If an artist has an emergency or becomes unavailable, our team immediately works to assign another qualified artist in your area, and we'll notify you of the change as soon as possible.</p>
+          <p class="cfaq-faq-note">True emergencies are rare, but if they happen, our focus is always on providing you with reliable backup coverage and clear communication.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP: SERVICES & RATES -->
+    <div class="cfaq-faq-group" id="faq-services">
+      <h3>Services &amp; Rates</h3>
+      <p class="cfaq-faq-group-sub">What we offer, what's included, and how pricing is shown.</p>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>What services do you offer?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Beauty Studio provides on-location hair and makeup services for:</p>
+          <ul>
+            <li>Weddings &amp; bridal parties</li>
+            <li>Special events &amp; celebrations</li>
+            <li>Photoshoots &amp; headshots</li>
+            <li>TV, film &amp; production</li>
+            <li>Corporate events &amp; conferences</li>
+            <li>Editorial &amp; commercial projects</li>
+            <li>Men's grooming, teen &amp; children's services</li>
+            <li>Group bookings, touch-ups &amp; all-day coverage</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>What's included in hair and makeup services?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Our service rates are <strong>all-inclusive</strong>. Each booking includes a full, camera-ready application tailored to your preferences. Your artist will arrive on-site with a complete professional kit. All hair styling options, makeup applications, and faux lashes are included with every service.</p>
+          <p>Your look is fully customized based on your inspiration, personal style, and the occasion - no hidden add-ons for standard services.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Are there any services that incur additional fees?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>While our standard service rates are all-inclusive, the following services may incur an additional fee:</p>
+          <ul>
+            <li><strong>Clip-in extensions</strong> – placement and styling of client-provided clip-in extensions.</li>
+            <li><strong>Blowouts with hot tool styling</strong> – blowout services that include curling iron, flat iron, or other hot tool finishing.</li>
+            <li><strong>Early start appointments</strong> – appointments beginning before 8:00 AM.</li>
+            <li><strong>Late start appointments</strong> – appointments beginning after 8:00 PM.</li>
+          </ul>
+          <p>Any applicable fees will be clearly displayed during the booking process or communicated by our team before you confirm.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do you offer trials for weddings?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. Wedding trials can be booked through our <strong>Weddings / Events</strong> booking form. You can book hair, makeup, or both. Trials are typically scheduled in advance of your wedding date to finalize your look and preferences.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do you offer services for teens or children?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. We provide age appropriate hair and makeup services for teens and children. When booking, simply indicate the number of services needed and the age range so we can assign the right artist and approach for your group.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do you offer men's grooming?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. Men's grooming can include light complexion evening, shine control, beard clean-up, and hair styling as needed for photos, on camera, or events. Mention this in your request so we can include it in your quote or booking.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do you provide touch-ups or all day artist support?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. You can add touch-ups, second looks, or extended all day coverage. For Weddings &amp; Events, these options appear directly in the booking form. For Corporate &amp; Production, we structure this as hourly, half-day, or full-day rates.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do you offer special effects, textured hair styling, glam waves, or blowouts?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Many of our markets include artists with advanced skills such as SFX makeup, Hollywood glam waves, textured and curly styling, or blowouts. If you need a specific skill set, note this in your booking and upload any inspiration photos so we can match you appropriately.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP: TRAVEL, GRATUITY & PARKING -->
+    <div class="cfaq-faq-group" id="faq-travel">
+      <h3>Travel, Gratuity &amp; Parking</h3>
+      <p class="cfaq-faq-group-sub">What's included with your booking, travel coverage, tipping, and parking details.</p>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Is travel included in my service rate?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Services within city limits include <strong>complimentary travel up to 15 miles</strong> from the city center. There is no additional travel charge for appointments within this radius.</p>
+          <p>For appointments located more than 15 miles outside of the city center, a travel fee will apply. The exact fee is calculated based on distance and will be clearly displayed during the booking process.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>What if my location is outside your standard service area?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>We're happy to accommodate custom travel appointments beyond our standard coverage area. Whether you're at a remote venue, a destination event, or simply outside city limits, our team can arrange artist travel to your location.</p>
+          <p>For a custom travel quote, please contact us through our <a href="https://www.beautystudioinc.com/contact-us" target="_blank" rel="noopener">Contact page</a> with your appointment details and location, and we'll provide pricing and availability.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Is gratuity included in the service rate?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Gratuity is <strong>not</strong> included in your service rate. Tipping is entirely at the client's discretion and is never expected or required. If you'd like to show appreciation for exceptional service, tips can be provided directly to your artist(s) on location via cash or a personal digital payment method.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Are parking fees included?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Parking fees are <strong>not</strong> included in your service rate. If your location charges for parking (such as a hotel, resort, or gated venue), the parking cost is reimbursed directly to the artist(s) on location. Please let your artist know about any parking arrangements or validation options when they arrive to help ensure a smooth start to your appointment.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>What costs are not included in my booking total?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Your booking total covers your selected services and any applicable travel fees. The following are handled separately and are not included in your booking total:</p>
+          <ul>
+            <li><strong>Parking fees</strong> – reimbursed directly to your artist on location if applicable.</li>
+            <li><strong>Gratuity</strong> – optional and provided directly to your artist at your discretion.</li>
+          </ul>
+          <p>Everything else - including your artist's professional kit, faux lashes, and standard travel within 15 miles - is included.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP: LOCATION & TRAVEL -->
+    <div class="cfaq-faq-group" id="faq-location">
+      <h3>Location &amp; Travel</h3>
+      <p class="cfaq-faq-group-sub">Where we can go, travel fees, and custom travel options.</p>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Are you available in my service area?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Most likely, yes. Beauty Studio is a national agency with coverage in <strong>56+ city markets</strong> (and growing). You can search the nearest location to you on our <a href="https://www.beautystudioinc.com/book-now" target="_blank" rel="noopener">Book Now</a> page.</p>
+          <p>If your city isn't listed, we also offer <strong>custom travel</strong>. For custom travel quotes, contact a booking agent via our <a href="https://www.beautystudioinc.com/contact-us" target="_blank" rel="noopener">Contact page</a>.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do you charge travel fees?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Services within city limits include complimentary travel up to 15 miles from the city center. For locations beyond this radius, a travel fee will apply based on distance. For Weddings &amp; Events, any applicable travel fees are calculated automatically and shown during the booking process. For Corporate &amp; Production, travel may be built into the custom quote based on the project scope and location.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do you service hotels, Airbnbs, and venues with special access or security?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. Our artists routinely work in hotels, Airbnbs, venues, corporate offices, and production locations. If your location requires special instructions (parking, gate codes, security check-in, loading docks, etc.), please include those details in your booking so we can plan accordingly.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP: WEDDINGS & EVENTS -->
+    <div class="cfaq-faq-group" id="faq-weddings">
+      <h3>Weddings &amp; Events</h3>
+      <p class="cfaq-faq-group-sub">Bridal parties, trials, timelines, and large groups.</p>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do you require a minimum number of services for weddings or events?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Minimums vary by city, date, and season. Any minimum service requirements for your selected date will be clearly shown on the <strong>Weddings / Events</strong> booking form when you choose your city and service type.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Can you accommodate large bridal parties or groups?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. We specialize in large group bookings and can staff multiple artists to complete services within your timeline. When booking, indicate the total number of hair and makeup services needed and your ideal timing, and we'll build a schedule around that.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do you offer early morning start times?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. Early morning bookings are available in all markets. Appointments beginning before 8:00 AM may include an additional early start fee. Please contact a booking agent via our <a href="https://www.beautystudioinc.com/contact-us" target="_blank" rel="noopener">Contact page</a> for a custom quote.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Can an artist stay for touch-ups or a second look later in the day?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. You can add touch-up time or a second look (for example, a different evening hairstyle) to your reservation. Your artist can stay through photos, ceremony, reception, outfit changes, or other key moments—just let us know your needs on the booking form.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP: CORPORATE & PRODUCTION -->
+    <div class="cfaq-faq-group" id="faq-corporate">
+      <h3>Corporate &amp; Production</h3>
+      <p class="cfaq-faq-group-sub">On-set rates, teams, and corporate requirements.</p>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do you offer same day or rush corporate bookings?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>In many cases, yes - especially in major markets. Submit an <a href="https://www.beautystudioinc.com/rates-corporate" target="_blank" rel="noopener">On-Set / Corporate</a> request with your timing, location, and project details and we'll let you know quickly what coverage is possible.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>What's the difference between hourly, half-day, and full-day rates?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>For corporate and production work, we typically offer:</p>
+          <ul>
+            <li><strong>Hourly rates</strong> – usually with a 2 hour minimum.</li>
+            <li><strong>Half-day rates</strong> - commonly around 4 hours of coverage.</li>
+            <li><strong>Full-day rates</strong> - commonly around 8 hours of coverage.</li>
+          </ul>
+          <p>Your quote will be customized based on call times, number of talent, required looks, location, and any special requirements (such as multiple locations or pre-production styling).</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Can you provide Certificates of Insurance (COI) for venues or corporate partners?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. If your venue or company requires a Certificate of Insurance or additional insured language, we can provide this upon request. Please mention it in your corporate inquiry so we can build it into the process and timeline.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Can you staff multiple artists for a large shoot or multi-day project?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Absolutely. We regularly staff teams for conferences, multi-day shoots, large events, and high volume projects. Share your schedule, headcount, and scope and we'll recommend the right team size and structure a quote around it.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP: PAYMENTS & POLICIES -->
+    <div class="cfaq-faq-group" id="faq-payments">
+      <h3>Payments &amp; Policies</h3>
+      <p class="cfaq-faq-group-sub">How payments work, deposits, and cancellation terms.</p>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>What payment methods do you accept?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>All bookings are processed through our secure online checkout. We accept major credit and debit cards. For larger corporate projects, alternative payment arrangements may be available through invoicing, subject to approval.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do you require a deposit?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. A deposit is required to secure your reservation and block our artists' calendars for your date and time. The remaining balance is typically charged based on the payment schedule displayed when you book (for example, prior to the appointment date).</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Is my payment refundable if I cancel?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Payments are subject to Beauty Studio's cancellation policy, which is shown at checkout before you confirm. In many cases, payments are <strong>non-refundable but transferable</strong> to a future date if you need to reschedule within the allowed window.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>What is your cancellation or reschedule policy?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Our policies vary slightly based on service type and market, but they are always clearly displayed during the online booking process. You'll see the exact cancellation and reschedule terms for your appointment before you submit payment and in your confirmation email.</p>
+          <p><strong>Cancellation Policy</strong></p>
+          <ul>
+            <li>Cancellations made less than 24 hours in advance for individual services or less than one week in advance for group services or holiday dates will incur a full charge.</li>
+            <li>All deposits and payments are nonrefundable but may be transferred if changes are made within the allowed cancellation window.</li>
+            <li>Payments remain as a credit on the client's account and can be applied to any available service area.</li>
+            <li>Any changes made outside the cancellation window will result in a full charge for the canceled service.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do you charge extra for holidays, peak dates, or early morning appointments?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Some peak dates, holidays, or very early start times (before 8:00 AM) and late start times (after 8:00 PM) may include additional fees. Please contact a booking agent via our <a href="https://www.beautystudioinc.com/contact-us" target="_blank" rel="noopener">Contact page</a> for a custom quote.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP: DAY-OF APPOINTMENT -->
+    <div class="cfaq-faq-group" id="faq-appointment">
+      <h3>Day of Appointment</h3>
+      <p class="cfaq-faq-group-sub">How to prepare, how long services take, and what to expect on site.</p>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>How should I prepare for my hair and makeup appointment?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p><strong>General</strong></p>
+          <ul>
+            <li>Your artist(s) have your contact info and will reach out upon arrival if they have questions (room, tower, etc.).</li>
+            <li>Artists usually arrive close to the scheduled appointment time. No worries if you don't hear from them early!</li>
+            <li>Please have all guests ready for services at the appointment start time.</li>
+          </ul>
+          <p><strong>Makeup</strong></p>
+          <ul>
+            <li>Faces should be clean, dry, and ready for makeup application.</li>
+            <li>Moisturizer is fine, but avoid layering products.</li>
+            <li>Please communicate any allergies to your artist.</li>
+            <li>If requesting specific products/brands, please have them available for your artist to use.</li>
+          </ul>
+          <p><strong>Hair</strong></p>
+          <ul>
+            <li>Hair should be clean, dry, and brushed out.</li>
+            <li><strong>Pro Tip:</strong> Wash hair the night before if possible.</li>
+            <li>No styling products or heat styling.</li>
+            <li>Natural hair should be blown out/smoothed.</li>
+          </ul>
+          <p>We also recommend having any inspiration photos ready to show your artist and ensuring there's a comfortable, well-lit space for the artist to set up.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>How long do hair and makeup services usually take?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Average timing is:</p>
+          <ul>
+            <li><strong>Makeup</strong>: 45–60 minutes per person.</li>
+            <li><strong>Hair</strong>: 45–60 minutes per person.</li>
+          </ul>
+          <p>Times can vary slightly based on the complexity of the look and the amount of hair. For larger groups, our team will build a schedule to keep everything running smoothly.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Do I need to wash my hair before my appointment?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>In most cases, washing your hair the <strong>night before</strong> your appointment works best. Very freshly washed hair can sometimes be more difficult to style, but your artist can advise based on your hair type and chosen look. If you've specifically booked a blowout, please have the hair washed and damp upon the artist arrival.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>What should I have ready for my artist when they arrive?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>A small checklist:</p>
+          <ul>
+            <li>A clean area with a table or counter for products.</li>
+            <li>A chair and access to an outlet, if possible.</li>
+            <li>Good natural lighting or a well-lit room (our artists may also bring additional lighting).</li>
+            <li>Any accessories, veils, or hairpieces you'd like incorporated into the look.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Can you work with hair extensions or clip-ins?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. Many of our artists are experienced with styling clip-ins and other extensions. Please bring them brushed and ready to apply. Clip-in extension placement and styling may incur an additional fee, which will be communicated during the booking process.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Can you recreate a look from a photo (Pinterest, Instagram, etc.)?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Absolutely. Inspiration photos are very helpful. Your artist will use them as a guide and adapt the look to your features, skin tone, hair type, and event needs so it's both flattering and achievable.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP: PRODUCTS, SAFETY & OTHER -->
+    <div class="cfaq-faq-group" id="faq-other">
+      <h3>Products, Safety &amp; Other Questions</h3>
+      <p class="cfaq-faq-group-sub">Products we use, tipping, insurance, and confirmations.</p>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Are your products suitable for sensitive or allergy prone skin?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Our artists use professional grade products that perform well both in person and on camera. If you have allergies, sensitivities, or specific ingredient concerns, please let us know when booking and remind your artist on the day of your appointment so they can choose or adjust products accordingly.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Can I provide my own products for the artist to use?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. If you prefer to use your own skincare, foundation, or other items, your artist is usually happy to incorporate them into the service. Please place them out and discuss your preferences at the start of the appointment.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Is gratuity included, or should I tip my artist separately?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Gratuity is <strong>not</strong> included in your service rate. Tipping is entirely at the client's discretion and is never expected or required. If you'd like to show appreciation for exceptional service, tips can be provided directly to your artist(s) on location via cash or a personal digital payment method.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Are you insured?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. Beauty Studio carries professional liability insurance, and we can provide documentation or Certificates of Insurance (COIs) for venues and corporate partners when requested in advance.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>Will I receive a confirmation email with my booking details?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>Yes. Once your booking is confirmed, you'll receive a detailed confirmation email that includes your date, time, location, services, and any notes relevant to your appointment. We recommend reviewing it carefully and saving it for easy reference.</p>
+        </div>
+      </div>
+
+      <div class="cfaq-faq-item">
+        <button class="cfaq-faq-q"><span>What happens if I'm running late on the day of my appointment?</span><span class="icon">›</span></button>
+        <div class="cfaq-faq-a">
+          <p>If you expect to be late, please contact us or your artist (through the channel provided in your confirmation) as soon as possible. Your artist will do their best to accommodate, but late arrivals may shorten the service time in order to keep the day on schedule—especially for wedding parties and corporate events with hard deadlines.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function() {
+  // ========== FAQ ACCORDION ==========
+  var faqItems = document.querySelectorAll('.cfaq-faq-item');
+  faqItems.forEach(function(item) {
+    var btn = item.querySelector('.cfaq-faq-q');
+    var answer = item.querySelector('.cfaq-faq-a');
+    if (!btn || !answer) return;
+
+    answer.style.maxHeight = '0px';
+
+    btn.addEventListener('click', function() {
+      var isOpen = item.classList.contains('open');
+
+      faqItems.forEach(function(other) {
+        if (other !== item) {
+          other.classList.remove('open');
+          var otherA = other.querySelector('.cfaq-faq-a');
+          if (otherA) otherA.style.maxHeight = '0px';
+        }
+      });
+
+      if (isOpen) {
+        item.classList.remove('open');
+        answer.style.maxHeight = '0px';
+      } else {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // ========== FAQ CHIPS (SCROLL TO SECTION) ==========
+  var chips = document.querySelectorAll('.cfaq-faq-chip');
+  chips.forEach(function(chip) {
+    chip.addEventListener('click', function() {
+      var targetId = chip.getAttribute('data-target');
+      var target = document.getElementById(targetId);
+      if (!target) return;
+
+      chips.forEach(function(c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+
+      var offset = 90;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
